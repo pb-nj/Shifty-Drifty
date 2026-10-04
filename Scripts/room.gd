@@ -3,7 +3,6 @@ extends Node2D
 @export var height : int
 @export var entrance_x : int
 @export var exit_x : int
-@export var large: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

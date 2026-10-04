@@ -1,0 +1,12 @@
+[gd_scene format=4 uid="uid://xggc84vw2105"]
+
+[ext_resource type="Script" uid="uid://tc8lolq3aqj1" path="res://rotating_spikes_plus.gd" id="1_gdbgo"]
+[ext_resource type="TileSet" uid="uid://g6ro4w551xsy" path="res://tile_set.tres" id="2_r7nbn"]
+
+[node name="RotatingSpikesPlus" type="Node2D" unique_id=455282909]
+script = ExtResource("1_gdbgo")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=573801814]
+position = Vector2(-8, -8)
+tile_map_data = PackedByteArray("AAAAAP7/AAAIAAAAAAAAAP//AAAIAAAAAAAAAAAAAAAIAAAAAAAAAAEAAAAIAAAAAAAAAAIAAAAIAAAAAAD+/wAAAAAIAAAAAAD//wAAAAAIAAAAAAABAAAAAAAIAAAAAAACAAAAAAAIAAAAAAD9/wAAAAAIAAAAAAADAAAAAAAIAAAAAAAAAP3/AAAIAAAAAAAAAAMAAAAIAAAAAAA=")
+tile_set = ExtResource("2_r7nbn")

@@ -1,0 +1,8 @@
+[gd_scene format=4 uid="uid://svxdcygj86m8"]
+
+[ext_resource type="PackedScene" uid="uid://xggc84vw2105" path="res://Scenes/Obstacles/rotating_spikes_plus.tscn" id="1_1p2f6"]
+
+[node name="RotatingSpikesLineLarge" unique_id=455282909 instance=ExtResource("1_1p2f6")]
+
+[node name="TileMapLayer" parent="." index="0" unique_id=573801814]
+tile_map_data = PackedByteArray("AAAAAAAAAAAIAAAAAAD+/wAAAAAIAAAAAAD//wAAAAAIAAAAAAABAAAAAAAIAAAAAAACAAAAAAAIAAAAAAD9/wAAAAAIAAAAAAADAAAAAAAIAAAAAAAEAAAAAAAIAAAAAAD8/wAAAAAIAAAAAAA=")

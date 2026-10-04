@@ -6,12 +6,11 @@
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_v0iea"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_cvnsp"]
-radius = 8.995157
-height = 34.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cvnsp"]
+size = Vector2(17.990314, 33.625183)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v0iea"]
-size = Vector2(12, 20)
+size = Vector2(14, 22)
 
 [node name="Player" type="CharacterBody2D" unique_id=1378727895]
 collision_layer = 2
@@ -27,9 +26,10 @@ scale = Vector2(21.69242, 12.621668)
 texture = SubResource("CanvasTexture_v0iea")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1678363716]
+position = Vector2(2.3841858e-07, -1.1381402e-09)
 rotation = 1.5707964
 scale = Vector2(0.66702557, 0.59479237)
-shape = SubResource("CapsuleShape2D_cvnsp")
+shape = SubResource("RectangleShape2D_cvnsp")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1913165873]
 position = Vector2(0, 80)

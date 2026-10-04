@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://c3rxdmrd62rja"]
+
+[ext_resource type="Script" uid="uid://basf4gwlolbff" path="res://Scripts/hud.gd" id="1_e0onf"]
+
+[node name="HUD" type="CanvasLayer" unique_id=722551300]
+script = ExtResource("1_e0onf")
+
+[node name="Time" type="Label" parent="." unique_id=464302617]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -64.0
+offset_top = 17.0
+offset_right = -24.0
+offset_bottom = 40.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 32
+text = "0:00"
+horizontal_alignment = 2
+
+[node name="PressSpace" type="Label" parent="." unique_id=330795968]
+visible = false
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.5
+offset_top = 120.0
+offset_right = 80.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Press [space] to Drift"

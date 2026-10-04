@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dlb1l2cdaev8u"]
+
+[ext_resource type="Texture2D" uid="uid://dpgniehhawt1b" path="res://Assets/tile_1.png" id="1_fcprl"]
+[ext_resource type="Script" uid="uid://2wp5x5gvmf2y" path="res://Scripts/turret.gd" id="1_hskch"]
+[ext_resource type="PackedScene" uid="uid://dnwhgcxw8cdq3" path="res://Scenes/bullet.tscn" id="2_6spbj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hskch"]
+size = Vector2(14, 13)
+
+[node name="Turret" type="StaticBody2D" unique_id=76678510 groups=["turret"]]
+script = ExtResource("1_hskch")
+bullet_scene = ExtResource("2_6spbj")
+firing_speed = 2.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1362393055]
+position = Vector2(0, 1.5)
+shape = SubResource("RectangleShape2D_hskch")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1776022716]
+texture = ExtResource("1_fcprl")
+
+[node name="Timer" type="Timer" parent="." unique_id=785093072]
+wait_time = 0.5
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://yl485biakqn7"]
+
+[ext_resource type="Script" uid="uid://de1ps5ld7i40b" path="res://Scripts/main_menu.gd" id="1_28flt"]
+
+[sub_resource type="Gradient" id="Gradient_erv1k"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_28flt"]
+gradient = SubResource("Gradient_erv1k")
+fill_from = Vector2(0, 1)
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Theme" id="Theme_1ehe0"]
+
+[node name="MainMenu" type="CanvasLayer" unique_id=925977766]
+script = ExtResource("1_28flt")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=666446271]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_28flt")
+
+[node name="Label" type="Label" parent="." unique_id=607841631]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -74.0
+offset_top = -11.5
+offset_right = 74.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Fastest Time: None"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="." unique_id=945664895]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -43.5
+offset_top = 80.0
+offset_right = 43.5
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_1ehe0")
+text = "New Heist"
+
+[node name="Sound" type="Label" parent="." unique_id=1946626577]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -597.0
+offset_top = -81.0
+offset_right = -548.0
+offset_bottom = -32.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Sound
+"
+
+[node name="CheckButton" type="CheckButton" parent="Sound" unique_id=1317731184]
+modulate = Color(0.01722489, 0.7006736, 2.5798083e-05, 1)
+layout_mode = 0
+offset_left = -7.0
+offset_top = 22.0
+offset_right = 37.0
+offset_bottom = 46.0
+button_pressed = true
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="toggled" from="Sound/CheckButton" to="." method="_on_check_button_toggled"]

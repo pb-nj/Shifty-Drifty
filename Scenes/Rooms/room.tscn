@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://ca20rfawyw426"]
+
+[ext_resource type="Script" uid="uid://cr5r6vetg4rev" path="res://Scripts/room.gd" id="1_lsht4"]
+[ext_resource type="TileSet" uid="uid://g6ro4w551xsy" path="res://tile_set.tres" id="1_mbine"]
+
+[node name="Room" type="Node2D" unique_id=2123451035]
+script = ExtResource("1_lsht4")
+
+[node name="Background" type="TileMapLayer" parent="." unique_id=427186635]
+tile_set = ExtResource("1_mbine")
+
+[node name="Foreground" type="TileMapLayer" parent="." unique_id=452451274]
+tile_set = ExtResource("1_mbine")

@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://bjadg4w50eeub"]
+
+[ext_resource type="Script" uid="uid://cffoajkx578u2" path="res://Scripts/falling_squirrel.gd" id="1_gsbbe"]
+[ext_resource type="PackedScene" uid="uid://etvtxxjoi8hq" path="res://Scenes/killzone.tscn" id="2_qdkcg"]
+[ext_resource type="Texture2D" uid="uid://dpgniehhawt1b" path="res://Assets/tile_1.png" id="3_jv4g3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qu0l2"]
+size = Vector2(16, 14)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vfbfy"]
+radius = 6.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gsbbe"]
+size = Vector2(8.272048, 7.3632245)
+
+[node name="fallingSquirrel" type="RigidBody2D" unique_id=749614233 groups=["turret"]]
+gravity_scale = 0.2
+script = ExtResource("1_gsbbe")
+
+[node name="Killzone" parent="." unique_id=1813638474 instance=ExtResource("2_qdkcg")]
+scale = Vector2(1.4506686, 1.4939108)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=1346078269]
+scale = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_qu0l2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1992298543]
+scale = Vector2(0.7253343, 0.7469554)
+texture = ExtResource("3_jv4g3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=362997284]
+scale = Vector2(0.7253343, 0.7469554)
+shape = SubResource("CircleShape2D_vfbfy")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=752136688]
+scale = Vector2(1.4506686, 1.4939108)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=238490661]
+position = Vector2(6.574034e-07, 0.3346924)
+scale = Vector2(1.0000001, 1.0000001)
+shape = SubResource("RectangleShape2D_gsbbe")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_body_entered"]

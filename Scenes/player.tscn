@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://dsrs4ag6x4teq"]
+
+[ext_resource type="Script" uid="uid://cphbl34w4amt6" path="res://Scripts/player.gd" id="1_v0iea"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_f60y1"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_v0iea"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_cvnsp"]
+radius = 8.995157
+height = 34.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v0iea"]
+size = Vector2(12, 20)
+
+[node name="Player" type="CharacterBody2D" unique_id=1378727895]
+collision_layer = 2
+script = ExtResource("1_v0iea")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=710382965]
+visible = false
+sprite_frames = SubResource("SpriteFrames_f60y1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1003733344]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(21.69242, 12.621668)
+texture = SubResource("CanvasTexture_v0iea")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1678363716]
+rotation = 1.5707964
+scale = Vector2(0.66702557, 0.59479237)
+shape = SubResource("CapsuleShape2D_cvnsp")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1913165873]
+position = Vector2(0, 80)
+zoom = Vector2(1.25, 1.25)
+position_smoothing_enabled = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1475462823]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1251967252]
+position = Vector2(0, -2.3841858e-07)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_v0iea")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

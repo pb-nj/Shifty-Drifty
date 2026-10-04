@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://n3vi65c327y2"]
+
+[ext_resource type="Script" uid="uid://bbbkjra0o6e2g" path="res://Scripts/pipe.gd" id="1_hnit7"]
+[ext_resource type="PackedScene" uid="uid://bjadg4w50eeub" path="res://Scenes/falling_squirrel.tscn" id="2_6svvj"]
+[ext_resource type="Texture2D" uid="uid://dpgniehhawt1b" path="res://Assets/tile_1.png" id="2_p1buf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6svvj"]
+size = Vector2(14, 13)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hnit7"]
+size = Vector2(70.25, 118)
+
+[node name="Pipe" type="StaticBody2D" unique_id=751518250 groups=["turret"]]
+script = ExtResource("1_hnit7")
+squirrel_scene = ExtResource("2_6svvj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=287685868]
+position = Vector2(0, 1.5)
+shape = SubResource("RectangleShape2D_6svvj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1899140523]
+texture = ExtResource("2_p1buf")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=283837755]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=795360742]
+position = Vector2(-57, -64)
+shape = SubResource("RectangleShape2D_hnit7")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

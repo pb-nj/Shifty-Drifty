@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bsctp2ct7j0dl"]
+
+[ext_resource type="Script" uid="uid://6m13dwapm8l8" path="res://Scripts/main.gd" id="1_21xkr"]
+[ext_resource type="PackedScene" uid="uid://dsrs4ag6x4teq" path="res://Scenes/player.tscn" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://c3rxdmrd62rja" path="res://Scenes/hud.tscn" id="3_8gbba"]
+[ext_resource type="PackedScene" uid="uid://yl485biakqn7" path="res://Scenes/main_menu.tscn" id="4_jjvhh"]
+
+[node name="Main" type="Node" unique_id=887457960]
+script = ExtResource("1_21xkr")
+player_scene = ExtResource("1_jjgbg")
+
+[node name="Player" parent="." unique_id=1378727895 instance=ExtResource("1_jjgbg")]
+position = Vector2(322, 26)
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1609739475]
+position = Vector2(230, 93)
+
+[node name="SecondTimer" type="Timer" parent="." unique_id=385419782]
+
+[node name="HUD" parent="." unique_id=722551300 instance=ExtResource("3_8gbba")]
+
+[node name="MainMenu" parent="." unique_id=925977766 instance=ExtResource("4_jjvhh")]
+
+[connection signal="timeout" from="SecondTimer" to="." method="_on_second_timer_timeout"]
+[connection signal="restart" from="HUD" to="." method="new_game"]
+[connection signal="sound_toggled" from="MainMenu" to="." method="_on_main_menu_sound_toggled"]
+[connection signal="start_pressed" from="MainMenu" to="." method="new_game"]

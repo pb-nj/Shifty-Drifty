@@ -1,6 +1,9 @@
 [gd_resource type="Resource" script_class="map_data" format=3 uid="uid://ccb4gqf2fadq6"]
 
 [ext_resource type="PackedScene" uid="uid://b44uyc2t33b0e" path="res://Scenes/Rooms/final_room.tscn" id="1_1ys08"]
+[ext_resource type="PackedScene" uid="uid://ckb4y8p16pgh" path="res://Scenes/Rooms/pipe_room.tscn" id="1_nlh6t"]
+[ext_resource type="PackedScene" uid="uid://bonhob4akc2f1" path="res://Scenes/Rooms/spiketunnel1.tscn" id="2_6nnaq"]
+[ext_resource type="PackedScene" uid="uid://b6f8pn65pobb3" path="res://Scenes/Rooms/turret_room_1.tscn" id="3_6nnaq"]
 [ext_resource type="PackedScene" uid="uid://c80etpn28fgwf" path="res://Scenes/Rooms/starting_room.tscn" id="4_0orxx"]
 [ext_resource type="Script" uid="uid://bupnp6hlhawjh" path="res://Scripts/map_data.gd" id="4_8su5y"]
 
@@ -8,4 +11,5 @@
 script = ExtResource("4_8su5y")
 starting_room = ExtResource("4_0orxx")
 final_room = ExtResource("1_1ys08")
+rooms = Array[PackedScene]([ExtResource("1_nlh6t"), ExtResource("2_6nnaq"), ExtResource("3_6nnaq")])
 metadata/_custom_type_script = "uid://bupnp6hlhawjh"

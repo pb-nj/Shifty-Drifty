@@ -22,6 +22,7 @@ position = Vector2(230, 93)
 [node name="MainMenu" parent="." unique_id=925977766 instance=ExtResource("4_jjvhh")]
 
 [connection signal="timeout" from="SecondTimer" to="." method="_on_second_timer_timeout"]
+[connection signal="main_menu" from="HUD" to="." method="show_main_menu"]
 [connection signal="restart" from="HUD" to="." method="new_game"]
 [connection signal="sound_toggled" from="MainMenu" to="." method="_on_main_menu_sound_toggled"]
 [connection signal="start_pressed" from="MainMenu" to="." method="new_game"]

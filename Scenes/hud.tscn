@@ -32,3 +32,21 @@ offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
 text = "Press [space] to Drift"
+
+[node name="Victorytext" type="Label" parent="." unique_id=1930376831]
+visible = false
+modulate = Color(0, 1, 0, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -234.0
+offset_top = -50.0
+offset_right = 234.0
+offset_bottom = -27.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "YOU'VE SUCCESSFULLY STOLEN THE GOLDEN ACORN IN: 0:00"
+horizontal_alignment = 1
+autowrap_mode = 2

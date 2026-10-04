@@ -23,6 +23,13 @@ func die():
 	$Camera2D.limit_top = position.y - 250.0
 	died.emit()
 
+func drift():
+	if drifting:
+		$Sprite2D.set("modulate", Color(1.0, 0.0, 0.0, 1.0))
+	else:
+		$Sprite2D.set("modulate", Color(1.0, 1.0, 1.0, 1.0))
+	drifting = not drifting
+	
 
 func _physics_process(delta: float) -> void:
 	if dead:
@@ -63,11 +70,7 @@ func _physics_process(delta: float) -> void:
 
 		# Handle drift.
 		if Input.is_action_just_pressed("drift"):
-			if drifting:
-				$Sprite2D.set("modulate", Color(1.0, 0.0, 0.0, 1.0))
-			else:
-				$Sprite2D.set("modulate", Color(1.0, 1.0, 1.0, 1.0))
-			drifting = not drifting
+			drift()
 		
 		# clamps movement
 		

@@ -8,6 +8,7 @@ extends Node
 var map : Array[Node2D] = []
 
 func _ready():
+	GameManager.load_data()
 	main_menu.update_record()
 	
 
@@ -20,7 +21,6 @@ func restart_player():
 	
 func new_game():
 	main_menu.hide()
-	
 	
 	MapGenerator.delete_map(map)
 	map = MapGenerator.load_map(self, GameManager.num_rooms)
@@ -47,10 +47,19 @@ func player_death():
 	stop_timer()
 	await get_tree().create_timer(1.0).timeout
 	hud.enter_to_restart()
-	
-	
+
+func show_main_menu():
+	player.dead = true
+	main_menu.show()
+	main_menu.update_record()
+
 func win():
-	pass
+	if not player.drifting:
+		player.drift()
+	stop_timer()
+	GameManager.game_running = false
+	GameManager.update_record()
+	hud.display_victory()
 
 func _on_second_timer_timeout() -> void:
 	GameManager.current_time += 1

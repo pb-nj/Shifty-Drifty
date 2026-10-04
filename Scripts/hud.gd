@@ -1,9 +1,12 @@
 extends CanvasLayer
 
 signal restart
+signal main_menu
 
 @onready var timer = $Time
 @onready var instructions = $PressSpace
+@onready var victory_text = $Victorytext
+var won = false
 
 func update_time(time: int) -> void:
 	var mins = time/60
@@ -27,9 +30,34 @@ func enter_to_restart() -> void:
 	instructions.text = "Press [enter] to Restart"
 	instructions.show()
 
+func display_victory():
+	
+	var time = GameManager.current_time
+	var mins = time/60
+	var secs = time%60
+	var secs_text = str(secs)
+	if secs < 10:
+		secs_text = "0" + secs_text
+	
+	var time_str = str(mins)+":"+secs_text
+	
+	victory_text.text = "YOU'VE SUCCESSFULLY STOLEN THE GOLDEN ACORN IN: "+time_str
+	victory_text.show()
+	
+	instructions.text = "Press [enter] for Main Menu"
+	instructions.show()
+	
+	won = true
+
 func _process(delta):
 	if not GameManager.game_running:
 		if Input.is_action_just_pressed("start"):
-			restart.emit()
-			
+			if not won:
+				restart.emit()
+				print("restarting")
+			else:
+				print("main menu")
+				main_menu.emit()
+				won = false
 			instructions.hide()
+			victory_text.hide()

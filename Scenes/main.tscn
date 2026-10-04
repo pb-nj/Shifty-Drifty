@@ -2,12 +2,20 @@
 
 [ext_resource type="Script" uid="uid://6m13dwapm8l8" path="res://Scripts/main.gd" id="1_21xkr"]
 [ext_resource type="PackedScene" uid="uid://dsrs4ag6x4teq" path="res://Scenes/player.tscn" id="1_jjgbg"]
+[ext_resource type="AudioStream" uid="uid://v6j70t4uembm" path="res://Assets/Sounds/coin.wav" id="3_6bp64"]
 [ext_resource type="PackedScene" uid="uid://c3rxdmrd62rja" path="res://Scenes/hud.tscn" id="3_8gbba"]
+[ext_resource type="AudioStream" uid="uid://dm8rvxrpaql0m" path="res://Assets/Sounds/gameover.wav" id="4_344ge"]
 [ext_resource type="PackedScene" uid="uid://yl485biakqn7" path="res://Scenes/main_menu.tscn" id="4_jjvhh"]
+[ext_resource type="AudioStream" uid="uid://tagp2j7kvtm2" path="res://Assets/Sounds/03 - Cook!.wav" id="6_344ge"]
+[ext_resource type="AudioStream" uid="uid://btx17htiu8p15" path="res://Assets/Sounds/02 - Crevan Theme.wav" id="7_ynf5e"]
 
 [node name="Main" type="Node" unique_id=887457960]
 script = ExtResource("1_21xkr")
 player_scene = ExtResource("1_jjgbg")
+win_sound = ExtResource("3_6bp64")
+you_lose_sound = ExtResource("4_344ge")
+menu_music = ExtResource("7_ynf5e")
+game_music = ExtResource("6_344ge")
 
 [node name="Player" parent="." unique_id=1378727895 instance=ExtResource("1_jjgbg")]
 position = Vector2(322, 26)
@@ -20,6 +28,13 @@ position = Vector2(230, 93)
 [node name="HUD" parent="." unique_id=722551300 instance=ExtResource("3_8gbba")]
 
 [node name="MainMenu" parent="." unique_id=925977766 instance=ExtResource("4_jjvhh")]
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=847798464]
+stream = ExtResource("7_ynf5e")
+volume_db = -15.0
+autoplay = true
+
+[node name="GameOver" type="AudioStreamPlayer" parent="." unique_id=739396658]
 
 [connection signal="timeout" from="SecondTimer" to="." method="_on_second_timer_timeout"]
 [connection signal="main_menu" from="HUD" to="." method="show_main_menu"]

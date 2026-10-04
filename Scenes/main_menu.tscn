@@ -14,7 +14,16 @@ fill_to = Vector2(0, 1)
 [node name="MainMenu" type="CanvasLayer" unique_id=925977766]
 script = ExtResource("1_28flt")
 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=36067703]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.5372549, 0.5372549, 0.5372549, 1)
+
 [node name="TextureRect" type="TextureRect" parent="." unique_id=666446271]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

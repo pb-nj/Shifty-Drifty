@@ -2,6 +2,12 @@ extends CharacterBody2D
 
 signal died
 
+@export var death_sound: AudioStream
+@export var wind_sound: AudioStream
+@export var flap_sound: AudioStream
+
+@onready var sound = $AudioStreamPlayer2D2
+
 const MAX_SPEED = 180.0
 const X_ACCELERATION = 400.0
 const FRICTION = 250
@@ -13,6 +19,9 @@ var drifting = false
 var dead = false
 
 func die():
+	sound.volume_db = 0.0
+	sound.stream = death_sound
+	sound.play()
 	
 	dead = true
 	velocity = Vector2(0.0,-200.0)
@@ -26,10 +35,18 @@ func die():
 func drift():
 	if drifting:
 		$Sprite2D.set("modulate", Color(1.0, 0.0, 0.0, 1.0))
+		play_wind()
 	else:
 		$Sprite2D.set("modulate", Color(1.0, 1.0, 1.0, 1.0))
+		sound.volume_db = -7.0
+		sound.stream = flap_sound
+		sound.play(0.3)
 	drifting = not drifting
-	
+
+func play_wind():
+	sound.stream = wind_sound
+	sound.volume_db = 0.0
+	sound.play(0.5)
 
 func _physics_process(delta: float) -> void:
 	if dead:

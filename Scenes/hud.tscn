@@ -14,7 +14,7 @@ offset_top = 17.0
 offset_right = -24.0
 offset_bottom = 40.0
 grow_horizontal = 0
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 48
 text = "0:00"
 horizontal_alignment = 2
 
@@ -31,7 +31,9 @@ offset_right = 80.5
 offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_font_sizes/font_size = 32
 text = "Press [space] to Drift"
+horizontal_alignment = 1
 
 [node name="Victorytext" type="Label" parent="." unique_id=1930376831]
 visible = false
@@ -47,6 +49,7 @@ offset_right = 234.0
 offset_bottom = -27.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_font_sizes/font_size = 32
 text = "YOU'VE SUCCESSFULLY STOLEN THE GOLDEN ACORN IN: 0:00"
 horizontal_alignment = 1
 autowrap_mode = 2

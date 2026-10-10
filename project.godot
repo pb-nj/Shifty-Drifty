@@ -13,7 +13,7 @@ config_version=5
 config/name="Acorn Heist"
 run/main_scene="uid://bsctp2ct7j0dl"
 config/features=PackedStringArray("4.6", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="uid://c41a2krrwrrae"
 
 [autoload]
 
@@ -68,3 +68,4 @@ start={
 
 textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
+environment/defaults/default_clear_color=Color(0.23529412, 0.22352941, 0.24313726, 1)

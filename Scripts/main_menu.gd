@@ -20,4 +20,4 @@ func _on_button_pressed() -> void:
 
 
 func _on_check_button_toggled(toggled_on: bool) -> void:
-	sound_toggled.emit(toggled_on)
+	sound_toggled.emit(not toggled_on)

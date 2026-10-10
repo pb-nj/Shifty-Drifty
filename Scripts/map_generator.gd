@@ -26,7 +26,7 @@ func load_map(parent: Node, num_rooms: int) -> Array[Node2D]:
 	
 	# multiply by 16 for real positions
 	for i in range(num_rooms):
-		if randi_range(0,1) == 0:
+		if false:    
 			# generate large
 			# instantiate a scene
 			var new_scene = large_rooms.pick_random()

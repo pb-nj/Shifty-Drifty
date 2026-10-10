@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://wui2fuualhjf"]
+
+[ext_resource type="PackedScene" uid="uid://gjoh2q8xy5i7" path="res://Scenes/Obstacles/fan.tscn" id="1_y82b2"]
+
+[node name="MassiveFan" unique_id=711015891 instance=ExtResource("1_y82b2")]
+
+[node name="WindZone" parent="." index="0" unique_id=888739320]
+position = Vector2(0, 17.39596)
+scale = Vector2(1, 2)

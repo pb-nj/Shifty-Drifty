@@ -1,10 +1,9 @@
 [gd_scene format=3 uid="uid://jlsa24708moq"]
 
 [ext_resource type="Script" uid="uid://c74k6nnces5v7" path="res://Scripts/golden_acorn.gd" id="1_pkaur"]
+[ext_resource type="Texture2D" uid="uid://c41a2krrwrrae" path="res://Assets/acorn.png" id="2_rocd7"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ljq4k"]
-
-[sub_resource type="CanvasTexture" id="CanvasTexture_aaptn"]
 
 [node name="GoldenAcorn" type="Area2D" unique_id=1212954021]
 collision_layer = 0
@@ -17,8 +16,8 @@ shape = SubResource("CircleShape2D_ljq4k")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=461704585]
 modulate = Color(1, 1, 0, 1)
-position = Vector2(-4.7683716e-07, 4.7683716e-07)
-scale = Vector2(18.521954, 23.679047)
-texture = SubResource("CanvasTexture_aaptn")
+position = Vector2(0, -1)
+scale = Vector2(1.4375, 1.4375)
+texture = ExtResource("2_rocd7")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,6 +1,6 @@
 extends Node
 
-const num_rooms = 1 # the number of LARGE rooms (a small room is 0.5 a large room)
+const num_rooms = 5# the number of LARGE rooms (a small room is 0.5 a large room)
 var fastest_time = -1
 var current_time = 0
 var game_running = false

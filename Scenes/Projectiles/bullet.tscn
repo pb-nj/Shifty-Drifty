@@ -2,29 +2,32 @@
 
 [ext_resource type="PackedScene" uid="uid://etvtxxjoi8hq" path="res://Scenes/killzone.tscn" id="1_oduel"]
 [ext_resource type="Script" uid="uid://d07md61pnedw8" path="res://Scripts/bullet.gd" id="1_ycag2"]
-[ext_resource type="Texture2D" uid="uid://dpgniehhawt1b" path="res://Assets/tile_1.png" id="2_ycag2"]
+[ext_resource type="Texture2D" uid="uid://bukq7odpc30iw" path="res://Assets/laser.png" id="3_ycag2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6afsh"]
-size = Vector2(16, 14)
+size = Vector2(10, 24)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_odot3"]
-radius = 6.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ycag2"]
+size = Vector2(10, 24)
 
 [node name="Bullet" type="Area2D" unique_id=1740815593]
+scale = Vector2(1.5, 1.5)
 script = ExtResource("1_ycag2")
 
 [node name="Killzone" parent="." unique_id=1813638474 instance=ExtResource("1_oduel")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=291156617]
+position = Vector2(-0.5, 0)
 scale = Vector2(0.5, 0.5)
 shape = SubResource("RectangleShape2D_6afsh")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=676175269]
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_ycag2")
+rotation = 1.5707964
+texture = ExtResource("3_ycag2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2023321700]
+position = Vector2(-0.5, 0)
 scale = Vector2(0.5, 0.5)
-shape = SubResource("CircleShape2D_odot3")
+shape = SubResource("RectangleShape2D_ycag2")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

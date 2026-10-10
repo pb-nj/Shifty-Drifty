@@ -4,6 +4,8 @@ extends StaticBody2D
 @export var firing_speed : float = 1.0 
 @export var bullet_velocity : float = 100.0
 
+@onready var sprite = $AnimatedSprite2D
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$Timer.wait_time = firing_speed
@@ -11,8 +13,11 @@ func _ready() -> void:
 
 
 func _on_timer_timeout() -> void:
+	sprite.play("shoot")
+	await sprite.frame_changed
 	var bullet = bullet_scene.instantiate()
 	bullet.global_position = global_position
-	bullet.rotation = rotation
-	bullet.velocity = -Vector2(-sin(rotation), cos(rotation)) * bullet_velocity
+	bullet.rotation = global_rotation
+	bullet.velocity = -Vector2(-sin(global_rotation), cos(global_rotation)) * bullet_velocity
 	get_tree().root.add_child(bullet)
+	

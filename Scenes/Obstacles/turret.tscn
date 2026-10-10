@@ -1,11 +1,45 @@
 [gd_scene format=3 uid="uid://dlb1l2cdaev8u"]
 
-[ext_resource type="Texture2D" uid="uid://dpgniehhawt1b" path="res://Assets/tile_1.png" id="1_fcprl"]
 [ext_resource type="Script" uid="uid://2wp5x5gvmf2y" path="res://Scripts/turret.gd" id="1_hskch"]
-[ext_resource type="PackedScene" uid="uid://dnwhgcxw8cdq3" path="res://Scenes/bullet.tscn" id="2_6spbj"]
+[ext_resource type="PackedScene" uid="uid://dnwhgcxw8cdq3" path="res://Scenes/Projectiles/bullet.tscn" id="2_6spbj"]
+[ext_resource type="Texture2D" uid="uid://bba0x38ossjyb" path="res://Assets/turret.png" id="4_rwcp6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hskch"]
-size = Vector2(14, 13)
+size = Vector2(16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l4t6s"]
+atlas = ExtResource("4_rwcp6")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m6cpu"]
+atlas = ExtResource("4_rwcp6")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3oay2"]
+atlas = ExtResource("4_rwcp6")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wq6fm"]
+animations = [{
+"frames": [],
+"loop": false,
+"name": &"new_animation",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l4t6s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m6cpu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3oay2")
+}],
+"loop": false,
+"name": &"shoot",
+"speed": 10.0
+}]
 
 [node name="Turret" type="StaticBody2D" unique_id=76678510 groups=["turret"]]
 script = ExtResource("1_hskch")
@@ -13,13 +47,16 @@ bullet_scene = ExtResource("2_6spbj")
 firing_speed = 2.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1362393055]
-position = Vector2(0, 1.5)
 shape = SubResource("RectangleShape2D_hskch")
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1776022716]
-texture = ExtResource("1_fcprl")
 
 [node name="Timer" type="Timer" parent="." unique_id=785093072]
 wait_time = 0.5
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1368133541]
+rotation = 1.5707964
+sprite_frames = SubResource("SpriteFrames_wq6fm")
+animation = &"shoot"
+frame = 2
+frame_progress = 1.0
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

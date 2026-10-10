@@ -6,6 +6,7 @@ signal main_menu
 @onready var timer = $Time
 @onready var instructions = $PressSpace
 @onready var victory_text = $Victorytext
+@onready var image = $TextureRect
 var won = false
 
 func update_time(time: int) -> void:
@@ -31,7 +32,7 @@ func enter_to_restart() -> void:
 	instructions.show()
 
 func display_victory():
-	
+	image.show()
 	var time = GameManager.current_time
 	var mins = time/60
 	var secs = time%60
@@ -49,9 +50,10 @@ func display_victory():
 	
 	won = true
 
-func _process(delta):
+func _input(event):
 	if not GameManager.game_running:
-		if Input.is_action_just_pressed("start"):
+
+		if event.is_action_pressed("start"):
 			if not won:
 				restart.emit()
 				print("restarting")
@@ -61,3 +63,6 @@ func _process(delta):
 				won = false
 			instructions.hide()
 			victory_text.hide()
+			image.hide()
+
+	

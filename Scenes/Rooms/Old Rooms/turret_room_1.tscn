@@ -8,7 +8,6 @@
 height = 25
 entrance_x = 21
 exit_x = 1
-large = true
 
 [node name="Turret" parent="." index="1" unique_id=76678510 instance=ExtResource("2_0wf5i")]
 position = Vector2(472, 217)

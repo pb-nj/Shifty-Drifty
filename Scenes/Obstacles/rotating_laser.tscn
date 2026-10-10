@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://b7wowob5lwmoy"]
+
+[ext_resource type="TileSet" uid="uid://g6ro4w551xsy" path="res://tile_set.tres" id="1_d6m6d"]
+[ext_resource type="Script" uid="uid://oigiohv77s1j" path="res://Scripts/rotating_laser.gd" id="1_np8p1"]
+[ext_resource type="PackedScene" uid="uid://dlb1l2cdaev8u" path="res://Scenes/Obstacles/turret.tscn" id="2_np8p1"]
+
+[node name="RotatingLaser" type="Node2D" unique_id=1869537628]
+script = ExtResource("1_np8p1")
+speed = 2.0
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=584804855]
+position = Vector2(-8, 8)
+tile_map_data = PackedByteArray(0, 0, 0, 0, 255, 255, 3, 0, 5, 0, 2, 0, 0, 0)
+tile_set = ExtResource("1_d6m6d")
+
+[node name="Turret" parent="." unique_id=76678510 instance=ExtResource("2_np8p1")]
+position = Vector2(0, -16)
+
+[node name="Turret2" parent="." unique_id=576594011 instance=ExtResource("2_np8p1")]
+position = Vector2(16, 0)
+rotation = 1.5707964
+
+[node name="Turret3" parent="." unique_id=339309658 instance=ExtResource("2_np8p1")]
+position = Vector2(0, 16)
+rotation = 3.1415927
+
+[node name="Turret4" parent="." unique_id=1461714759 instance=ExtResource("2_np8p1")]
+position = Vector2(-16, 0)
+rotation = 4.712389

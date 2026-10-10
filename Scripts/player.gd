@@ -7,6 +7,7 @@ signal died
 @export var flap_sound: AudioStream
 
 @onready var sound = $AudioStreamPlayer2D2
+@onready var animation = $AnimatedSprite2D
 
 const MAX_SPEED = 180.0
 const X_ACCELERATION = 400.0
@@ -18,10 +19,16 @@ var wind_velocity = Vector2.ZERO
 var drifting = false
 var dead = false
 
+func _ready():
+	animation.animation = "diving"
+	animation.play()
+
 func die():
 	sound.volume_db = 0.0
 	sound.stream = death_sound
 	sound.play()
+	
+	animation.play("die")
 	
 	dead = true
 	velocity = Vector2(0.0,-200.0)
@@ -34,9 +41,11 @@ func die():
 
 func drift():
 	if drifting:
+		animation.play("dive")
 		$Sprite2D.set("modulate", Color(1.0, 0.0, 0.0, 1.0))
 		play_wind()
 	else:
+		animation.play("drift")
 		$Sprite2D.set("modulate", Color(1.0, 1.0, 1.0, 1.0))
 		sound.volume_db = -7.0
 		sound.stream = flap_sound
@@ -58,6 +67,13 @@ func _physics_process(delta: float) -> void:
 		
 		# Get the input direction and handle the movement/deceleration.
 		var direction := Input.get_axis("left", "right")
+		
+		# flip sprite:
+		if direction == -1:
+			animation.flip_h = true
+		if direction == 1:
+			animation.flip_h = false
+			
 		
 		# if moving
 		if direction == -1 and not velocity.x < -MAX_SPEED:

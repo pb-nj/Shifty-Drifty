@@ -1,13 +1,7 @@
 [gd_scene format=3 uid="uid://yl485biakqn7"]
 
 [ext_resource type="Script" uid="uid://de1ps5ld7i40b" path="res://Scripts/main_menu.gd" id="1_28flt"]
-
-[sub_resource type="Gradient" id="Gradient_erv1k"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_28flt"]
-gradient = SubResource("Gradient_erv1k")
-fill_from = Vector2(0, 1)
-fill_to = Vector2(0, 1)
+[ext_resource type="Texture2D" uid="uid://cdqfd1tx6ge0p" path="res://Assets/titlescreen.png" id="2_48xlc"]
 
 [sub_resource type="Theme" id="Theme_1ehe0"]
 
@@ -15,6 +9,7 @@ fill_to = Vector2(0, 1)
 script = ExtResource("1_28flt")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=36067703]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -23,13 +18,13 @@ grow_vertical = 2
 color = Color(0.5372549, 0.5372549, 0.5372549, 1)
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=666446271]
-visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = SubResource("GradientTexture2D_28flt")
+texture = ExtResource("2_48xlc")
+expand_mode = 2
 
 [node name="Label" type="Label" parent="." unique_id=607841631]
 anchors_preset = 8
@@ -37,10 +32,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -74.0
-offset_top = -11.5
-offset_right = 74.0
-offset_bottom = 11.5
+offset_left = -278.0
+offset_top = 60.0
+offset_right = -116.0
+offset_bottom = 83.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 24
@@ -48,15 +43,16 @@ text = "Fastest Time: None"
 horizontal_alignment = 1
 
 [node name="Button" type="Button" parent="." unique_id=945664895]
+visible = false
 anchors_preset = -1
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -43.5
-offset_top = 80.0
-offset_right = 43.5
-offset_bottom = 15.5
+offset_left = -146.0
+offset_top = 101.0
+offset_right = -57.0
+offset_bottom = 128.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_1ehe0")

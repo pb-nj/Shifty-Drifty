@@ -6,7 +6,9 @@
 
 [node name="RotatingLaser" type="Node2D" unique_id=1869537628]
 script = ExtResource("1_np8p1")
-speed = 2.0
+speed = 0.5
+firing_speed = 0.005
+bullet_speed = 200.0
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=584804855]
 position = Vector2(-8, 8)

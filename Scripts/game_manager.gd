@@ -5,6 +5,8 @@ var fastest_time = -1
 var current_time = 0
 var game_running = false
 
+
+
 func _ready():
 	print("Game Manager Loaded!")
 

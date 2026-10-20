@@ -2,6 +2,9 @@ extends Node
 
 var map_data = load("res://map_data.tres")
 
+var rng = RandomNumberGenerator.new()
+
+
 var starting_room = map_data.starting_room
 var final_room = map_data.final_room
 var small_rooms = map_data.small_rooms
@@ -10,7 +13,13 @@ var large_rooms = map_data.large_rooms
 func ready():
 	print("Map generator Loaded!")
 
-func load_map(parent: Node, num_rooms: int) -> Array[Node2D]:
+func load_map(parent: Node, num_rooms: int, seed = false) -> Array[Node2D]:
+	if seed != false:
+		rng.seed = seed
+	else:
+		rng.randomize()
+		
+		
 	var scenes: Array[Node2D] = []
 	var coords = Vector2(0,0)
 	
@@ -29,9 +38,9 @@ func load_map(parent: Node, num_rooms: int) -> Array[Node2D]:
 		if false:    
 			# generate large
 			# instantiate a scene
-			var new_scene = large_rooms.pick_random()
+			var new_scene = large_rooms[rng.randi_range(0,len(large_rooms)-1)]
 			while new_scene == old_scene:
-				new_scene = large_rooms.pick_random()
+				new_scene = large_rooms[rng.randi_range(0,len(large_rooms)-1)]
 			old_scene = new_scene
 			
 			var room = new_scene.instantiate()
@@ -50,9 +59,9 @@ func load_map(parent: Node, num_rooms: int) -> Array[Node2D]:
 			# generate small
 			# instantiate a scene
 			for j in range(2):
-				var new_scene = small_rooms.pick_random()
+				var new_scene = small_rooms[rng.randi_range(0,len(small_rooms)-1)]
 				while new_scene == old_scene:
-					new_scene = small_rooms.pick_random()
+					new_scene = small_rooms[rng.randi_range(0,len(small_rooms)-1)]
 				old_scene = new_scene
 				
 				var room = new_scene.instantiate()

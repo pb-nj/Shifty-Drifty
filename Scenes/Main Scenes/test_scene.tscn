@@ -25,6 +25,7 @@ position = Vector2(293, 477.00003)
 position = Vector2(119, 409)
 rotation = -2.9670596
 scale = Vector2(0.9999999, 0.9999999)
+speed = 5.0
 
 [node name="LargeFan" parent="Tests" unique_id=1197536302 instance=ExtResource("4_8nuqe")]
 position = Vector2(415, 347)

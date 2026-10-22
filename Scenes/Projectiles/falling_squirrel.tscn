@@ -14,7 +14,7 @@ radius = 8.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gsbbe"]
 size = Vector2(11.718733, 11.379527)
 
-[node name="fallingSquirrel" type="RigidBody2D" unique_id=749614233 groups=["turret"]]
+[node name="fallingSquirrel" type="RigidBody2D" unique_id=749614233 groups=["projectile", "turret"]]
 gravity_scale = 0.2
 script = ExtResource("1_gsbbe")
 squirrels = Array[Texture2D]([ExtResource("2_jv4g3"), ExtResource("3_qu0l2")])

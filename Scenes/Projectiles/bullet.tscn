@@ -10,7 +10,7 @@ size = Vector2(10, 24)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ycag2"]
 size = Vector2(10, 24)
 
-[node name="Bullet" type="Area2D" unique_id=1740815593]
+[node name="Bullet" type="Area2D" unique_id=1740815593 groups=["projectile"]]
 scale = Vector2(1.5, 1.5)
 script = ExtResource("1_ycag2")
 

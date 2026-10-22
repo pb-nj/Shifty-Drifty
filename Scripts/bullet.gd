@@ -3,8 +3,9 @@ extends Area2D
 var velocity = Vector2.ZERO
 
 func _ready():
-	await get_tree().create_timer(20.0).timeout
-	queue_free()
+	pass
+	#await get_tree().create_timer(20.0).timeout
+	#queue_free()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:

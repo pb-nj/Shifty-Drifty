@@ -14,7 +14,7 @@ func ready():
 	print("Map generator Loaded!")
 
 func load_map(parent: Node, num_rooms: int, seed = false) -> Array[Node2D]:
-	if seed != false:
+	if typeof(seed) is int:
 		rng.seed = seed
 	else:
 		rng.randomize()
@@ -94,3 +94,6 @@ func load_map(parent: Node, num_rooms: int, seed = false) -> Array[Node2D]:
 func delete_map(map: Array[Node2D]) -> void:
 	for node in map:
 		node.queue_free()
+		
+	get_tree().call_group("projectile","queue_free")
+	print("deleted")

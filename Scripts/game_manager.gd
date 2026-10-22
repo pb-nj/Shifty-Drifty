@@ -4,11 +4,15 @@ const num_rooms = 5# the number of LARGE rooms (a small room is 0.5 a large room
 var fastest_time = -1
 var current_time = 0
 var game_running = false
-
+var is_utc = false # determines if the time is set to utc or computer time
+var day_num: int
 
 
 func _ready():
 	print("Game Manager Loaded!")
+	var date = Time.get_date_dict_from_system(is_utc)
+	day_num = int(str(date["year"])+str(date["month"])+str(date["day"]))
+	print("today is: " + str(day_num))
 
 
 func you_win():

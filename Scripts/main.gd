@@ -5,6 +5,7 @@ extends Node
 @export var you_lose_sound: AudioStream
 @export var menu_music: AudioStream
 @export var game_music: AudioStream
+@export var daily_music: AudioStream
 
 
 @onready var player: CharacterBody2D = $Player
@@ -33,10 +34,11 @@ func new_game():
 	music.stream = game_music
 	music.play()
 	
+	await MapGenerator.delete_map(map)
 	
+	#map = MapGenerator.load_map(self, GameManager.num_rooms, GameManager.day_num) # call with seed
+	map = MapGenerator.load_map(self, GameManager.num_rooms) # call without seed
 	
-	MapGenerator.delete_map(map)
-	map = MapGenerator.load_map(self, GameManager.num_rooms)
 	restart_player()
 	reset_stats()
 	timer.start()

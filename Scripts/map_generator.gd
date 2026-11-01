@@ -13,8 +13,8 @@ var large_rooms = map_data.large_rooms
 func ready():
 	print("Map generator Loaded!")
 
-func load_map(parent: Node, num_rooms: int, seed = false) -> Array[Node2D]:
-	if typeof(seed) is int:
+func load_map(parent: Node, num_rooms: int, seed = "false") -> Array[Node2D]:
+	if typeof(seed) == 2:
 		rng.seed = seed
 	else:
 		rng.randomize()

@@ -22,7 +22,7 @@ region = Rect2(0, 0, 16, 16)
 [sub_resource type="SpriteFrames" id="SpriteFrames_wq6fm"]
 animations = [{
 "frames": [],
-"loop": false,
+"loop": 0,
 "name": &"new_animation",
 "speed": 5.0
 }, {
@@ -36,7 +36,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_3oay2")
 }],
-"loop": false,
+"loop": 0,
 "name": &"shoot",
 "speed": 10.0
 }]

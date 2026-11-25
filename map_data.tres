@@ -2,8 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://l2mad3hw40r2" path="res://Scenes/Rooms/Small Rooms/pipe_room.tscn" id="1_nlh6t"]
 [ext_resource type="PackedScene" uid="uid://cenbu1b758gu0" path="res://Scenes/Rooms/finish_room.tscn" id="1_r4q58"]
-[ext_resource type="PackedScene" uid="uid://b6f8pn65pobb3" path="res://Scenes/Rooms/Old Rooms/turret_room_1.tscn" id="3_6nnaq"]
-[ext_resource type="PackedScene" uid="uid://duc5xi5bneaxn" path="res://Scenes/Rooms/Old Rooms/spike_tunnel_2.tscn" id="3_8su5y"]
+[ext_resource type="PackedScene" uid="uid://cd3pq8lu5qhqe" path="res://Scenes/Rooms/Small Rooms/spin_laser_room.tscn" id="2_0neyd"]
+[ext_resource type="PackedScene" uid="uid://b5cklfhuktsr2" path="res://Scenes/Rooms/Large Rooms/split_room.tscn" id="3_82fox"]
 [ext_resource type="PackedScene" uid="uid://cgc7yb52un60o" path="res://Scenes/Rooms/starting_room.tscn" id="4_0orxx"]
 [ext_resource type="Script" uid="uid://bupnp6hlhawjh" path="res://Scripts/map_data.gd" id="4_8su5y"]
 [ext_resource type="PackedScene" uid="uid://bdnkroawwykxv" path="res://Scenes/Rooms/Small Rooms/spike_tunnel_1.tscn" id="5_fy8l8"]
@@ -16,6 +16,6 @@
 script = ExtResource("4_8su5y")
 starting_room = ExtResource("4_0orxx")
 final_room = ExtResource("1_r4q58")
-small_rooms = Array[PackedScene]([ExtResource("1_nlh6t"), ExtResource("6_0neyd"), ExtResource("5_fy8l8"), ExtResource("6_n7a0o"), ExtResource("7_0neyd"), ExtResource("10_82fox")])
-large_rooms = Array[PackedScene]([ExtResource("3_6nnaq"), ExtResource("3_8su5y")])
+small_rooms = Array[PackedScene]([ExtResource("1_nlh6t"), ExtResource("6_0neyd"), ExtResource("5_fy8l8"), ExtResource("6_n7a0o"), ExtResource("7_0neyd"), ExtResource("10_82fox"), ExtResource("2_0neyd")])
+large_rooms = Array[PackedScene]([ExtResource("3_82fox")])
 metadata/_custom_type_script = "uid://bupnp6hlhawjh"

@@ -46,7 +46,7 @@ func load_map(parent: Node, num_rooms: int, seed = "false") -> Array[Node2D]:
 			var room = new_scene.instantiate()
 			
 			# update coordanites
-			room.position = Vector2((coords.x - room.entrance_x), coords.y+1)*16
+			room.position = Vector2((coords.x - room.entrance_x), coords.y)*16
 			# add it to the parent
 			parent.add_child(room)
 			

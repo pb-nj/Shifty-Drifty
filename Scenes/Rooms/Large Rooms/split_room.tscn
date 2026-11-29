@@ -1,10 +1,8 @@
 [gd_scene format=4 uid="uid://b5cklfhuktsr2"]
 
 [ext_resource type="PackedScene" uid="uid://ca20rfawyw426" path="res://Scenes/Rooms/room.tscn" id="1_e52df"]
-[ext_resource type="PackedScene" uid="uid://b7wowob5lwmoy" path="res://Scenes/Obstacles/rotating_laser.tscn" id="2_8rcv7"]
 [ext_resource type="PackedScene" uid="uid://bnoyqssw6dqbi" path="res://Scenes/Obstacles/large_fan.tscn" id="4_de1g3"]
 [ext_resource type="PackedScene" uid="uid://gjoh2q8xy5i7" path="res://Scenes/Obstacles/fan.tscn" id="6_h66yn"]
-[ext_resource type="PackedScene" uid="uid://dsrs4ag6x4teq" path="res://Scenes/player.tscn" id="7_6y081"]
 [ext_resource type="PackedScene" uid="uid://g5csl4w8my11" path="res://Scenes/Obstacles/rotating_spikes_line.tscn" id="7_de1g3"]
 [ext_resource type="PackedScene" uid="uid://dlb1l2cdaev8u" path="res://Scenes/Obstacles/turret.tscn" id="7_m3lsw"]
 
@@ -19,84 +17,77 @@ tile_map_data = PackedByteArray("AAAAAAIAAwAIAAgAAFAAAAMAAwAGAAgAAAAAAAQAAwAGAAg
 [node name="Foreground" parent="." index="1" unique_id=452451274]
 tile_map_data = PackedByteArray("AAAVACwAAwAIABAAAAAUACwAAwAIABAAAAATACwAAwAIABAAAAASACwAAwAIABAAAAARACwAAwAIABAAAAAQACwAAwAIABAAAAAPACwAAwAIABAAAAAOACwAAwAIABAAAAANACwAAwAIABAAAAAMACwAAwAIABAAAAALACwAAwAIABAAAAAKACwAAwAIABAAAAAJACwAAwAIABAAAAAIACwAAwAIABAAAAAHACwAAwAIABAAAAAGACwAAwAIABAAAAAFACwAAwAIABAAAAAEACwAAwAIABAAAAADACwAAwAIABAAAAACACwAAwAIABAAAAABACwAAwAIABAAAAAXAAwAAwAIABAAAAAWAAwAAwAIABAAAAAcAA0AAwAIABAAAAAdAA4AAwAIABAAAAAeAA8AAwAIABAAAAAfABAAAwAIABAAAAAgABEAAwAIABAAAAAhABIAAwAIABAAAAAiABMAAwAIABAAAAAcACwAAwAIABAAAAAdACwAAwAIABAAAAAeACwAAwAIABAAAAAfACwAAwAIABAAAAAgACwAAwAIABAAAAAhACwAAwAIABAAAAAiACwAAwAIABAAAAAjACwAAwAIABAAAAAkACwAAwAIABAAAAAlACwAAwAIABAAAAAmACwAAwAIABAAAAAnACwAAwAIABAAAAAoACwAAwAIABAAAAApACwAAwAIABAAAAAqACwAAwAIABAAAAArACwAAwAIABAAAAAsACwAAwAIABAAAAAtACwAAwAIABAAAAAuACwAAwAIABAAAAAvACwAAwAIABAAAAAwACwAAwAIABAAAAAbACAAAwAIABAAAAA4AA8AAwAJAAQAAAA5AA8AAwALAAQAAAA6AA8AAwALAAQAAAA7AA8AAwALAAQAAAA8AA8AAwANAAQAAABBABMAAwAJAAQAAABDABUAAwAJAAIAAABDABcAAwAJAAIAAABDABYAAwAJAAIAAABDABgAAwAJAAIAAABDABkAAwAJAAQAAABEABkAAwALAAAAAAA/ACEAAwALAAQAAAA+ACEAAwAJAAAAAAA+ACIAAwAJAAIAAAA7ABUAAwAIABAAAAA8ABYAAwAIABAAAAA9ABcAAwAIABAAAAA2ACIAAwAIABAAAAA3ACIAAwAIABAAAAA4ACIAAwAIABAAAAA5ACIAAwAIABAAAAA6ACIAAwAIABAAAAA7ACIAAwAIABAAAAA8ACIAAwAIABAAAAA9ACIAAwAIABAAAABAACAAAwAIABAAAABBAB8AAwAIABAAAABCAB4AAwAIABAAAABDAB0AAwAIABAAAAA+ABgAAwAIABAAAFA+ABkAAwAIABAAAFA7ABwAAwAIABAAADA8ABsAAwAIABAAADA9ABoAAwAIABAAADBEABoAAwAIABAAAGBEABsAAwAIABAAAGBEABwAAwAIABAAAGBCABQAAwAIABAAAGBAABIAAwAIABAAAGA/ABEAAwAIABAAAGA+ABAAAwAIABAAAGA9AA8AAwAIABAAADA2AA8AAwAIABAAADA3AA8AAwAIABAAADAuABwAAwAIABAAADAvABwAAwAIABAAADAwABwAAwAIABAAADAxABwAAwAIABAAADAyABwAAwAIABAAADAzABwAAwAIABAAADA0ABwAAwAIABAAADA1ABwAAwAIABAAADA2ABwAAwAIABAAADA3ABwAAwAIABAAADA4ABwAAwAIABAAADA5ABwAAwAIABAAADA6ABwAAwAIABAAADAuABUAAwAIABAAAAAvABUAAwAIABAAAAAwABUAAwAIABAAAAAxABUAAwAIABAAAAAyABUAAwAIABAAAAAzABUAAwAIABAAAAA0ABUAAwAIABAAAAA1ABUAAwAIABAAAAA2ABUAAwAIABAAAAA3ABUAAwAIABAAAAA4ABUAAwAIABAAAAA5ABUAAwAIABAAAAA6ABUAAwAIABAAAAAnACIAAwAIABAAAGAnACMAAwAIABAAAGAoACEAAwAIABAAAAAoACIAAwAFAAIAAAAoACMAAwAFAAIAAAApACEAAwAIABAAAAApACIAAwAFAAIAAAAoACQAAwAIABAAADApACMAAwAFAAIAAAApACQAAwAIABAAADAqACIAAwAIABAAAFAqACMAAwAIABAAAFAqAAcAAwAIABAAAGAqAAgAAwAIABAAAGArAAYAAwAIABAAAAArAAcAAwAFAAIAAAArAAgAAwAFAAIAAAArAAkAAwAIABAAADAsAAYAAwAIABAAAAAsAAcAAwAFAAIAAAAsAAgAAwAFAAIAAAAsAAkAAwAIABAAADAtAAcAAwAIABAAAFAtAAgAAwAIABAAAFAkAA0AAwAIABAAAGAkAA4AAwAIABAAAGAlAAwAAwAIABAAAAAlAA0AAwAFAAIAAAAlAA4AAwAFAAIAAAAlAA8AAwAIABAAADAmAAwAAwAIABAAAAAmAA0AAwAFAAIAAAAmAA4AAwAFAAIAAAAmAA8AAwAIABAAADAnAA0AAwAIABAAAFAnAA4AAwAIABAAAFAsACgAAwAIABAAAGAsACkAAwAIABAAAGAtACcAAwAIABAAAAAtACgAAwAFAAIAAAAtACkAAwAFAAIAAAAtACoAAwAIABAAADAuACcAAwAIABAAAAAuACgAAwAFAAIAAAAuACkAAwAFAAIAAAAuACoAAwAIABAAADAvACgAAwAIABAAAFAvACkAAwAIABAAAFAjABUAAwAIABAAAAA1AA4AAwAIABAAADA0AA0AAwAIABAAADAzAAwAAwAIABAAADAyAAsAAwAIABAAADAxAAoAAwAIABAAADA1ACMAAwAIABAAAAA0ACQAAwAIABAAAAAzACUAAwAIABAAAAAyACYAAwAIABAAAAAxACcAAwAIABAAAAAkABYAAwAIABAAAAAlABcAAwAIABAAAAAWACwAAwAIABAAAAAbACwAAwAIABAAAAAVAAwAAwAIABAAAAAUAAwAAwAIABAAAAATAAwAAwAIABAAAAASAAwAAwAIABAAAAARAAwAAwAIABAAAAAQAAwAAwAIABAAAAAPAAwAAwAIABAAAAD5/yEAAwANAAQAAAD5/ycAAwALAAAAAAD6/ycAAwALAAAAAAD7/ycAAwANAAAAAAD7/ygAAwANAAIAAAD8/yEAAwAJAAQAAAD9/yEAAwALAAAAAAD+/yEAAwANAAQAAAAYAAgAAwAIABAAAAAZAAgAAwAIABAAAAAaAA0AAwAIABAAAAAbAA0AAwAIABAAAAAGABcAAwAIABAAAGAGABgAAwAIABAAAGAHABYAAwAIABAAAAAHABcAAwAFAAIAAAAHABgAAwAFAAIAAAAHABkAAwAIABAAADAIABYAAwAIABAAAAAIABcAAwAFAAIAAAAIABgAAwAFAAIAAAAIABkAAwAIABAAADAJABcAAwAIABAAAFAJABgAAwAIABAAAFA=")
 
-[node name="RotatingLaser" parent="." index="2" unique_id=1869537628 instance=ExtResource("2_8rcv7")]
-position = Vector2(-57, 591)
-speed = 0.25
-
-[node name="LargeFan2" parent="." index="3" unique_id=1342994307 instance=ExtResource("4_de1g3")]
+[node name="LargeFan2" parent="." index="2" unique_id=1342994307 instance=ExtResource("4_de1g3")]
 position = Vector2(497, 715)
 strength = 300.0
 
-[node name="Fan" parent="." index="4" unique_id=1788925043 instance=ExtResource("6_h66yn")]
+[node name="Fan" parent="." index="3" unique_id=1788925043 instance=ExtResource("6_h66yn")]
 position = Vector2(420.00003, 184.00002)
 rotation = 1.5707964
 
-[node name="Fan2" parent="." index="5" unique_id=989042196 instance=ExtResource("6_h66yn")]
+[node name="Fan2" parent="." index="4" unique_id=989042196 instance=ExtResource("6_h66yn")]
 position = Vector2(315, 204)
 
-[node name="Fan3" parent="." index="6" unique_id=711015891 instance=ExtResource("6_h66yn")]
+[node name="Fan3" parent="." index="5" unique_id=711015891 instance=ExtResource("6_h66yn")]
 position = Vector2(308, 716)
 
-[node name="RotatingSpikesLine" parent="." index="7" unique_id=1947616131 instance=ExtResource("7_de1g3")]
+[node name="RotatingSpikesLine" parent="." index="6" unique_id=1947616131 instance=ExtResource("7_de1g3")]
 position = Vector2(672, 393)
 speed = -0.9
 
-[node name="Turret" parent="." index="8" unique_id=76678510 instance=ExtResource("7_m3lsw")]
+[node name="Turret" parent="." index="7" unique_id=76678510 instance=ExtResource("7_m3lsw")]
 position = Vector2(24, 239)
 rotation = 1.5707964
 firing_speed = 1.0
 bullet_velocity = 200.0
 
-[node name="Turret2" parent="." index="9" unique_id=599753915 instance=ExtResource("7_m3lsw")]
+[node name="Turret2" parent="." index="8" unique_id=599753915 instance=ExtResource("7_m3lsw")]
 position = Vector2(24, 258)
 rotation = 1.5707964
 firing_speed = 1.0
 bullet_velocity = 200.0
 
-[node name="Turret3" parent="." index="10" unique_id=1378928529 instance=ExtResource("7_m3lsw")]
+[node name="Turret3" parent="." index="9" unique_id=1378928529 instance=ExtResource("7_m3lsw")]
 position = Vector2(24, 276)
 rotation = 1.5707964
 firing_speed = 1.0
 bullet_velocity = 200.0
 
-[node name="Turret4" parent="." index="11" unique_id=364332280 instance=ExtResource("7_m3lsw")]
+[node name="Turret4" parent="." index="10" unique_id=364332280 instance=ExtResource("7_m3lsw")]
 position = Vector2(24, 294)
 rotation = 1.5707964
 firing_speed = 1.0
 bullet_velocity = 200.0
 
-[node name="Turret10" parent="." index="12" unique_id=1578549472 instance=ExtResource("7_m3lsw")]
+[node name="Turret10" parent="." index="11" unique_id=1578549472 instance=ExtResource("7_m3lsw")]
 position = Vector2(24, 312)
 rotation = 1.5707964
 firing_speed = 1.0
 bullet_velocity = 200.0
 
-[node name="Turret11" parent="." index="13" unique_id=1120584289 instance=ExtResource("7_m3lsw")]
+[node name="Turret11" parent="." index="12" unique_id=1120584289 instance=ExtResource("7_m3lsw")]
 position = Vector2(24, 469)
 rotation = 1.5707964
 firing_speed = 3.0
 bullet_velocity = 50.0
 delay = 1.5
 
-[node name="Turret6" parent="." index="14" unique_id=1619869465 instance=ExtResource("7_m3lsw")]
+[node name="Turret6" parent="." index="13" unique_id=1619869465 instance=ExtResource("7_m3lsw")]
 position = Vector2(24, 614)
 rotation = 1.5707964
 firing_speed = 3.0
 bullet_velocity = 50.0
 delay = 1.0
 
-[node name="Turret7" parent="." index="15" unique_id=1158967047 instance=ExtResource("7_m3lsw")]
+[node name="Turret7" parent="." index="14" unique_id=1158967047 instance=ExtResource("7_m3lsw")]
 position = Vector2(344, 500)
 rotation = 4.712389
 firing_speed = 3.0
 bullet_velocity = 50.0
 delay = 0.5
 
-[node name="Turret8" parent="." index="16" unique_id=1623452559 instance=ExtResource("7_m3lsw")]
+[node name="Turret8" parent="." index="15" unique_id=1623452559 instance=ExtResource("7_m3lsw")]
 position = Vector2(344, 581)
 rotation = 4.712389
 firing_speed = 3.0
 bullet_velocity = 50.0
-
-[node name="Player" parent="." index="17" unique_id=1378727895 instance=ExtResource("7_6y081")]
-position = Vector2(402, -119)

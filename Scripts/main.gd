@@ -31,13 +31,15 @@ func restart_player():
 	player.play_wind()
 	
 func new_game():
-	music.stream = game_music
-	music.play()
-	
 	await MapGenerator.delete_map(map)
+	if GameManager.daily_mode:
+		music.stream = daily_music
+		map = MapGenerator.load_map(self, GameManager.num_rooms, GameManager.day_num) # call with seed
+	else:
+		music.stream = game_music
+		map = MapGenerator.load_map(self, GameManager.num_rooms) # call without seed
 	
-	#map = MapGenerator.load_map(self, GameManager.num_rooms, GameManager.day_num) # call with seed
-	map = MapGenerator.load_map(self, GameManager.num_rooms) # call without seed
+	music.play()
 	
 	restart_player()
 	reset_stats()
@@ -62,12 +64,15 @@ func stop_timer_music():
 
 func player_death():
 	GameManager.game_running = false
+	GameManager.save_data()
 	stop_timer_music()
+	sound_effect.volume_db = 0.0
 	sound_effect.stream = you_lose_sound
 	sound_effect.play()
 	
 	await get_tree().create_timer(1.0).timeout
-	hud.enter_to_restart()
+	if not GameManager.game_running:
+		hud.enter_to_restart()
 
 func show_main_menu():
 	player.dead = true
@@ -81,7 +86,7 @@ func win():
 	if not player.drifting:
 		player.drift()
 	stop_timer_music()
-	
+	sound_effect.volume_db = -14.0
 	sound_effect.stream = win_sound
 	sound_effect.play()
 	
@@ -94,7 +99,4 @@ func _on_second_timer_timeout() -> void:
 	# update hud
 	hud.update_time(GameManager.current_time)
 	
-
-func _on_main_menu_sound_toggled(toggled_on: Variant) -> void:
-	var master_index = AudioServer.get_bus_index("Master")
-	AudioServer.set_bus_mute(master_index, toggled_on)
+	

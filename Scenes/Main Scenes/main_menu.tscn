@@ -2,8 +2,50 @@
 
 [ext_resource type="Script" uid="uid://de1ps5ld7i40b" path="res://Scripts/main_menu.gd" id="1_28flt"]
 [ext_resource type="Texture2D" uid="uid://cdqfd1tx6ge0p" path="res://Assets/titlescreen.png" id="2_48xlc"]
+[ext_resource type="Texture2D" uid="uid://dk7g4p8vvu63j" path="res://Assets/shiftyDrifty.png" id="3_7a8yh"]
 
-[sub_resource type="Theme" id="Theme_1ehe0"]
+[sub_resource type="InputEventAction" id="InputEventAction_lbb56"]
+action = &"daily_mode"
+
+[sub_resource type="Shortcut" id="Shortcut_pg5ge"]
+events = [SubResource("InputEventAction_lbb56")]
+
+[sub_resource type="Animation" id="Animation_5lrgq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect2:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_jk2g2"]
+resource_name = "start-blink"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect2:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vyyix"]
+_data = {
+&"RESET": SubResource("Animation_5lrgq"),
+&"start-blink": SubResource("Animation_jk2g2")
+}
 
 [node name="MainMenu" type="CanvasLayer" unique_id=925977766]
 script = ExtResource("1_28flt")
@@ -32,32 +74,29 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -278.0
-offset_top = 60.0
-offset_right = -116.0
-offset_bottom = 83.0
+offset_left = -276.0
+offset_top = 47.0
+offset_right = 16.0
+offset_bottom = 70.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 24
 text = "Fastest Time: None"
-horizontal_alignment = 1
 
-[node name="Button" type="Button" parent="." unique_id=945664895]
-visible = false
-anchors_preset = -1
+[node name="Label2" type="Label" parent="." unique_id=1293924406]
+anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -146.0
-offset_top = 101.0
-offset_right = -57.0
-offset_bottom = 128.0
+offset_left = -276.0
+offset_top = 72.0
+offset_right = -14.0
+offset_bottom = 95.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = SubResource("Theme_1ehe0")
 theme_override_font_sizes/font_size = 24
-text = "New Heist"
+text = "Fastest Daily Time: None"
 
 [node name="Sound" type="Label" parent="." unique_id=1946626577]
 anchors_preset = 3
@@ -78,11 +117,47 @@ text = "Sound
 [node name="CheckButton" type="CheckButton" parent="Sound" unique_id=1317731184]
 modulate = Color(0.01722489, 0.7006736, 2.5798083e-05, 1)
 layout_mode = 0
-offset_left = -7.0
-offset_top = 22.0
-offset_right = 37.0
-offset_bottom = 46.0
+offset_left = -3.0
+offset_top = 25.0
+offset_right = 41.0
+offset_bottom = 49.0
 button_pressed = true
 
-[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[node name="Daily" type="Label" parent="." unique_id=526677526]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -535.0
+offset_top = -81.0
+offset_right = -388.0
+offset_bottom = -32.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 24
+text = "Daily Heist
+"
+
+[node name="IsDaily" type="CheckButton" parent="Daily" unique_id=422209711]
+modulate = Color(0.015686275, 0.7019608, 0, 1)
+layout_mode = 0
+offset_left = 23.0
+offset_top = 25.0
+offset_right = 67.0
+offset_bottom = 49.0
+shortcut = SubResource("Shortcut_pg5ge")
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=1600269960]
+offset_left = 22.0
+offset_top = 18.0
+offset_right = 214.0
+offset_bottom = 58.0
+texture = ExtResource("3_7a8yh")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=660970483]
+libraries/ = SubResource("AnimationLibrary_vyyix")
+autoplay = &"start-blink"
+
 [connection signal="toggled" from="Sound/CheckButton" to="." method="_on_check_button_toggled"]
+[connection signal="toggled" from="Daily/IsDaily" to="." method="_on_is_daily_toggled"]

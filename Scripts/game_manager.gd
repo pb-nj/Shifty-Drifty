@@ -2,10 +2,12 @@ extends Node
 
 const num_rooms = 5# the number of LARGE rooms (a small room is 0.5 a large room)
 var fastest_time = -1
+var fastest_daily = -1
 var current_time = 0
 var game_running = false
 var is_utc = false # determines if the time is set to utc or computer time
 var day_num: int
+var daily_mode: bool = false
 
 
 func _ready():
@@ -19,26 +21,51 @@ func you_win():
 	get_tree().current_scene.win()
 
 func update_record():
-	if current_time <= fastest_time or fastest_time == -1:
-		fastest_time = current_time
+	if not daily_mode:
+		if current_time <= fastest_time or fastest_time == -1:
+			fastest_time = current_time
+	else:
+		if current_time <= fastest_daily or fastest_daily == -1:
+			fastest_daily = current_time
 	save_data()
 
 func load_data():
-	var data : int
+	var fastest_normal : int
+	var fastest_day : int
 	if not FileAccess.file_exists("user://savegame.save"):
-		data = -1
+		fastest_normal = - 1
+		fastest_day = -1
 	else:
 		var save_file = FileAccess.open("user://savegame.save", FileAccess.READ)
 		var json_string = save_file.get_line()
-		var json = JSON.new()
-		json.parse(json_string)
-		data = json.data
+		fastest_normal = JSON.parse_string(json_string)
+		json_string = save_file.get_line()
+		fastest_day = JSON.parse_string(json_string)
+		json_string = save_file.get_line()
+		
+		var is_muted = JSON.parse_string(json_string)
+		var master_index = AudioServer.get_bus_index("Master")
+		AudioServer.set_bus_mute(master_index, is_muted)
+		
+		json_string = save_file.get_line()
+		daily_mode = JSON.parse_string(json_string)
+		
 	
-	fastest_time = data
+	fastest_time = fastest_normal
+	fastest_daily = fastest_day
 
 	
 func save_data():
-	var data = fastest_time
-	var json_string = JSON.stringify(data)
+	
 	var save_file = FileAccess.open("user://savegame.save", FileAccess.WRITE)
+	var json_string = JSON.stringify(fastest_time)
 	save_file.store_line(json_string)
+	json_string = JSON.stringify(fastest_daily)
+	save_file.store_line(json_string)
+	
+	var master_index = AudioServer.get_bus_index("Master")
+	var is_mute = AudioServer.is_bus_mute(master_index)
+	json_string = JSON.stringify(is_mute)
+	save_file.store_line(json_string)
+	
+	save_file.store_line(JSON.stringify(daily_mode))

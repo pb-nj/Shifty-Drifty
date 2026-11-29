@@ -5,9 +5,9 @@ signal main_menu
 
 @onready var timer = $Time
 @onready var instructions = $PressSpace
+@onready var menu = $PressM
 @onready var victory_text = $Victorytext
 @onready var image = $TextureRect
-var won = false
 
 func update_time(time: int) -> void:
 	var mins = time/60
@@ -25,14 +25,21 @@ func space_to_drift(flicker: int, time: float) -> void:
 	for i in range(flicker*2):
 		await get_tree().create_timer(time).timeout
 		instructions.visible = not instructions.visible 
-	instructions.hide()
+	
+	if GameManager.game_running:
+		instructions.hide()
+	else:
+		instructions.show()
 
 func enter_to_restart() -> void:
 	instructions.text = "Press [enter] to Restart"
+	menu.text = "Press [m] for Main Menu"
 	instructions.show()
+	menu.show()
+	
+	print("showing instructions")
 
 func display_victory():
-	image.show()
 	var time = GameManager.current_time
 	var mins = time/60
 	var secs = time%60
@@ -42,25 +49,34 @@ func display_victory():
 	
 	var time_str = str(mins)+":"+secs_text
 	
-	victory_text.text = "YOU'VE SUCCESSFULLY STOLEN THE GOLDEN ACORN IN: "+time_str
+	var mode = "normal heist"
+	if GameManager.daily_mode:
+		mode = "daily heist"
+	
+	victory_text.text = "YOU'VE SUCCESSFULLY STOLEN THE GOLDEN ACORN IN: "+time_str + " (" +mode+")"
 	victory_text.show()
+	image.show()
+	enter_to_restart()
 	
-	instructions.text = "Press [enter] for Main Menu"
-	instructions.show()
-	
-	won = true
 
 func _input(event):
 	if not GameManager.game_running:
 
 		if event.is_action_pressed("start"):
-			if not won:
-				restart.emit()
-				print("restarting")
-			else:
-				print("main menu")
-				main_menu.emit()
-				won = false
+			
+			restart.emit()
+			print("restarting")
+				
+			menu.hide()
+			instructions.hide()
+			victory_text.hide()
+			image.hide()
+			
+		elif event.is_action_pressed("main_menu"):
+			print("main menu")
+			main_menu.emit()
+			
+			menu.hide()
 			instructions.hide()
 			victory_text.hide()
 			image.hide()

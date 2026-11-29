@@ -14,6 +14,8 @@ func ready():
 	print("Map generator Loaded!")
 
 func load_map(parent: Node, num_rooms: int, seed = "false") -> Array[Node2D]:
+	var generated_big_room = false
+	
 	if typeof(seed) == 2:
 		rng.seed = seed
 	else:
@@ -35,12 +37,10 @@ func load_map(parent: Node, num_rooms: int, seed = "false") -> Array[Node2D]:
 	
 	# multiply by 16 for real positions
 	for i in range(num_rooms):
-		if false:    
+		if GameManager.daily_mode and not generated_big_room and rng.randi_range(1,20) == 1:    
 			# generate large
 			# instantiate a scene
 			var new_scene = large_rooms[rng.randi_range(0,len(large_rooms)-1)]
-			while new_scene == old_scene:
-				new_scene = large_rooms[rng.randi_range(0,len(large_rooms)-1)]
 			old_scene = new_scene
 			
 			var room = new_scene.instantiate()
@@ -55,6 +55,9 @@ func load_map(parent: Node, num_rooms: int, seed = "false") -> Array[Node2D]:
 			
 			# update coords
 			coords += Vector2(room.exit_x - room.entrance_x, room.height+1)
+			
+			generated_big_room = true
+			
 		else:
 			# generate small
 			# instantiate a scene

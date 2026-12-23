@@ -37,7 +37,7 @@ func load_map(parent: Node, num_rooms: int, seed = "false") -> Array[Node2D]:
 	
 	# multiply by 16 for real positions
 	for i in range(num_rooms):
-		if GameManager.daily_mode and not generated_big_room and rng.randi_range(1,20) == 1:    
+		if false:    
 			# generate large
 			# instantiate a scene
 			var new_scene = large_rooms[rng.randi_range(0,len(large_rooms)-1)]

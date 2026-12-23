@@ -43,9 +43,14 @@ func load_data():
 		fastest_day = JSON.parse_string(json_string)
 		json_string = save_file.get_line()
 		
-		var is_muted = JSON.parse_string(json_string)
-		var master_index = AudioServer.get_bus_index("Master")
-		AudioServer.set_bus_mute(master_index, is_muted)
+		var music_is_muted = JSON.parse_string(json_string)
+		var music_index = AudioServer.get_bus_index("Music")
+		AudioServer.set_bus_mute(music_index, music_is_muted)
+		
+		json_string = save_file.get_line()
+		var sfx_is_muted = JSON.parse_string(json_string)
+		var sfx_index = AudioServer.get_bus_index("SFX")
+		AudioServer.set_bus_mute(sfx_index, sfx_is_muted)
 		
 		json_string = save_file.get_line()
 		daily_mode = JSON.parse_string(json_string)
@@ -63,9 +68,14 @@ func save_data():
 	json_string = JSON.stringify(fastest_daily)
 	save_file.store_line(json_string)
 	
-	var master_index = AudioServer.get_bus_index("Master")
-	var is_mute = AudioServer.is_bus_mute(master_index)
-	json_string = JSON.stringify(is_mute)
+	var music_index = AudioServer.get_bus_index("Music")
+	var music_is_mute = AudioServer.is_bus_mute(music_index)
+	json_string = JSON.stringify(music_is_mute)
+	save_file.store_line(json_string)
+	
+	var sfx_index = AudioServer.get_bus_index("SFX")
+	var sfx_is_mute = AudioServer.is_bus_mute(sfx_index)
+	json_string = JSON.stringify(sfx_is_mute)
 	save_file.store_line(json_string)
 	
 	save_file.store_line(JSON.stringify(daily_mode))

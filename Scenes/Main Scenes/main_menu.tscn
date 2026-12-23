@@ -1,8 +1,18 @@
 [gd_scene format=3 uid="uid://yl485biakqn7"]
 
 [ext_resource type="Script" uid="uid://de1ps5ld7i40b" path="res://Scripts/main_menu.gd" id="1_28flt"]
-[ext_resource type="Texture2D" uid="uid://cdqfd1tx6ge0p" path="res://Assets/titlescreen.png" id="2_48xlc"]
-[ext_resource type="Texture2D" uid="uid://dk7g4p8vvu63j" path="res://Assets/shiftyDrifty.png" id="3_7a8yh"]
+[ext_resource type="Texture2D" uid="uid://cxxdko06de2i6" path="res://Assets/shifty_drifty_homescreen.png" id="2_jk2g2"]
+[ext_resource type="Texture2D" uid="uid://hd76gqyeguvb" path="res://Assets/shifty_drifty_enter_to_start.png" id="3_vyyix"]
+[ext_resource type="Texture2D" uid="uid://cafr6x8fqg1te" path="res://Assets/SFX Icon.png" id="4_jk2g2"]
+[ext_resource type="Texture2D" uid="uid://oinfd80ydd61" path="res://Assets/Music Icon.png" id="5_vyyix"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4klge"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.38170323, 0.3817033, 0.38170302, 1)
 
 [sub_resource type="InputEventAction" id="InputEventAction_lbb56"]
 action = &"daily_mode"
@@ -27,6 +37,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_jk2g2"]
 resource_name = "start-blink"
+length = 1.2
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -35,7 +46,7 @@ tracks/0/path = NodePath("TextureRect2:visible")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5),
+"times": PackedFloat32Array(0, 0.6),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [true, false]
@@ -65,7 +76,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_48xlc")
+texture = ExtResource("2_jk2g2")
 expand_mode = 2
 
 [node name="Label" type="Label" parent="." unique_id=607841631]
@@ -74,12 +85,13 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -276.0
-offset_top = 47.0
-offset_right = 16.0
-offset_bottom = 70.0
+offset_left = -235.0
+offset_top = 80.0
+offset_right = 57.0
+offset_bottom = 103.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_colors/font_color = Color(0.9490196, 0.30980393, 0, 1)
 theme_override_font_sizes/font_size = 24
 text = "Fastest Time: None"
 
@@ -89,75 +101,88 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -276.0
-offset_top = 72.0
-offset_right = -14.0
-offset_bottom = 95.0
+offset_left = -235.0
+offset_top = 105.0
+offset_right = 27.0
+offset_bottom = 128.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_colors/font_color = Color(0.9490196, 0.30980393, 0, 1)
 theme_override_font_sizes/font_size = 24
 text = "Fastest Daily Time: None"
 
-[node name="Sound" type="Label" parent="." unique_id=1946626577]
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -597.0
-offset_top = -81.0
-offset_right = -548.0
-offset_bottom = -32.0
-grow_horizontal = 0
-grow_vertical = 0
+[node name="Panel" type="PanelContainer" parent="." unique_id=279971744]
+custom_maximum_size = Vector2(400, 35)
+offset_left = 85.0
+offset_top = 314.0
+offset_right = 200.0
+offset_bottom = 349.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_4klge")
+
+[node name="VBoxContainer" type="HBoxContainer" parent="Panel" unique_id=1611885981]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Control" type="Control" parent="Panel/VBoxContainer" unique_id=1276894265]
+custom_minimum_size = Vector2(5, 0)
+layout_mode = 2
+
+[node name="Daily" type="Label" parent="Panel/VBoxContainer" unique_id=526677526]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.7750634, 0.7750634, 0.7750634, 1)
 theme_override_font_sizes/font_size = 24
-text = "Sound
-"
+text = "Daily "
 
-[node name="CheckButton" type="CheckButton" parent="Sound" unique_id=1317731184]
-modulate = Color(0.01722489, 0.7006736, 2.5798083e-05, 1)
-layout_mode = 0
-offset_left = -3.0
-offset_top = 25.0
-offset_right = 41.0
-offset_bottom = 49.0
-button_pressed = true
-
-[node name="Daily" type="Label" parent="." unique_id=526677526]
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -535.0
-offset_top = -81.0
-offset_right = -388.0
-offset_bottom = -32.0
-grow_horizontal = 0
-grow_vertical = 0
-theme_override_font_sizes/font_size = 24
-text = "Daily Heist
-"
-
-[node name="IsDaily" type="CheckButton" parent="Daily" unique_id=422209711]
-modulate = Color(0.015686275, 0.7019608, 0, 1)
-layout_mode = 0
-offset_left = 23.0
-offset_top = 25.0
-offset_right = 67.0
-offset_bottom = 49.0
+[node name="IsDaily" type="CheckButton" parent="Panel/VBoxContainer" unique_id=422209711]
+modulate = Color(0.7764706, 0.7764706, 0.7764706, 1)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 shortcut = SubResource("Shortcut_pg5ge")
 
 [node name="TextureRect2" type="TextureRect" parent="." unique_id=1600269960]
-offset_left = 22.0
-offset_top = 18.0
-offset_right = 214.0
-offset_bottom = 58.0
-texture = ExtResource("3_7a8yh")
+offset_left = 374.0
+offset_top = 306.0
+offset_right = 1398.0
+offset_bottom = 485.0
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_vyyix")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=660970483]
 libraries/ = SubResource("AnimationLibrary_vyyix")
 autoplay = &"start-blink"
 
-[connection signal="toggled" from="Sound/CheckButton" to="." method="_on_check_button_toggled"]
-[connection signal="toggled" from="Daily/IsDaily" to="." method="_on_is_daily_toggled"]
+[node name="SFX" type="CheckButton" parent="." unique_id=162819650]
+modulate = Color(0.9490196, 0.30980393, 0, 1)
+offset_left = 8.0
+offset_top = 16.0
+offset_right = 52.0
+offset_bottom = 40.0
+button_pressed = true
+
+[node name="Music" type="CheckButton" parent="." unique_id=1317731184]
+modulate = Color(0.9490196, 0.30980393, 0, 1)
+offset_left = 8.0
+offset_top = 48.0
+offset_right = 52.0
+offset_bottom = 72.0
+button_pressed = true
+
+[node name="TextureRect3" type="TextureRect" parent="." unique_id=74631381]
+offset_left = 50.0
+offset_top = 19.0
+offset_right = 80.0
+offset_bottom = 39.0
+texture = ExtResource("4_jk2g2")
+
+[node name="TextureRect4" type="TextureRect" parent="." unique_id=1526174604]
+offset_left = 47.0
+offset_top = 50.0
+offset_right = 77.0
+offset_bottom = 70.0
+texture = ExtResource("5_vyyix")
+
+[connection signal="toggled" from="Panel/VBoxContainer/IsDaily" to="." method="_on_is_daily_toggled"]
+[connection signal="toggled" from="SFX" to="." method="_on_sfx_toggled"]
+[connection signal="toggled" from="Music" to="." method="_on_music_toggled"]

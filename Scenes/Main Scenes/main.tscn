@@ -45,8 +45,10 @@ position = Vector2(144, 96)
 stream = SubResource("AudioStreamWAV_hptm8")
 volume_db = -15.0
 autoplay = true
+bus = &"Music"
 
 [node name="GameOver" type="AudioStreamPlayer" parent="." unique_id=739396658]
+bus = &"SFX"
 
 [connection signal="timeout" from="SecondTimer" to="." method="_on_second_timer_timeout"]
 [connection signal="main_menu" from="HUD" to="." method="show_main_menu"]

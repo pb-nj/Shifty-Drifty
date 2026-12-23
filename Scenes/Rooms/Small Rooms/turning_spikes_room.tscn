@@ -15,10 +15,10 @@ tile_map_data = PackedByteArray("AAAAAAAAAwAIAAgAAFAAAAEAAwAGAAgAAAAAAAIAAwAGAAg
 tile_map_data = PackedByteArray("AAABABsAAwAIABAAAAACABsAAwAIABAAAAADABsAAwAIABAAAAAEABsAAwAIABAAAAAFABsAAwAIABAAAAAGABsAAwAIABAAAAAHABsAAwAIABAAAAAIABsAAwAIABAAAAAJABsAAwAIABAAAAAOABsAAwAIABAAAAAPABsAAwAIABAAAAAQABsAAwAIABAAAAARABsAAwAIABAAAAASABsAAwAIABAAAAATABsAAwAIABAAAAAUABsAAwAIABAAAAAVABsAAwAIABAAAAAWABsAAwAIABAAAAABAAEAAwANAAQAAAA=")
 
 [node name="RotatingSpikesPlusLarge" parent="." index="2" unique_id=455282909 instance=ExtResource("2_unju3")]
-position = Vector2(282, 238)
+position = Vector2(285, 238)
 
 [node name="RotatingSpikesPlusLarge3" parent="." index="3" unique_id=495888490 instance=ExtResource("2_unju3")]
 position = Vector2(113, 345)
 
 [node name="RotatingSpikesPlusLarge2" parent="." index="4" unique_id=781097374 instance=ExtResource("2_unju3")]
-position = Vector2(125, 111)
+position = Vector2(126, 111)

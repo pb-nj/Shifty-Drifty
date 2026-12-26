@@ -42,15 +42,22 @@ func die():
 func drift():
 	if drifting:
 		animation.play("dive")
+		drifting = not drifting
 		$Sprite2D.set("modulate", Color(1.0, 0.0, 0.0, 1.0))
 		play_wind()
+		await animation.animation_finished
+		if animation.animation == "dive" and animation.frame_progress == 1.0:
+			animation.play("diving")
 	else:
 		animation.play("drift")
+		drifting = not drifting
 		$Sprite2D.set("modulate", Color(1.0, 1.0, 1.0, 1.0))
 		sound.volume_db = -7.0
 		sound.stream = flap_sound
 		sound.play(0.3)
-	drifting = not drifting
+		
+		
+	
 
 func play_wind():
 	sound.stream = wind_sound
@@ -116,7 +123,9 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
-
+#func _unhandled_input(event: InputEvent) -> void:
+#	if Input.is_action_just_pressed("drift") and not dead:
+#		drift()
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:

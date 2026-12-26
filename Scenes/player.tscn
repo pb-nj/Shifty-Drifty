@@ -5,6 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://cysmef4pos52t" path="res://Assets/Sounds/Wind.wav" id="3_fkybt"]
 [ext_resource type="AudioStream" uid="uid://17c5hbyyc77v" path="res://Assets/Sounds/air_move.wav" id="4_x3wgy"]
 [ext_resource type="Texture2D" uid="uid://dk7g4p8vvu63j" path="res://Assets/shiftyDrifty.png" id="5_fkybt"]
+[ext_resource type="Texture2D" uid="uid://vspstd15fg27" path="res://Assets/sprite_sheet_new.png" id="6_x3wgy"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x3wgy"]
 atlas = ExtResource("5_fkybt")
@@ -29,6 +30,10 @@ region = Rect2(96, 0, 32, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_fs7ks"]
 atlas = ExtResource("5_fkybt")
 region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l6n3p"]
+atlas = ExtResource("6_x3wgy")
+region = Rect2(158, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gymyn"]
 atlas = ExtResource("5_fkybt")
@@ -96,10 +101,13 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_fs7ks")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l6n3p")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"diving",
-"speed": 5.0
+"speed": 12.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -136,7 +144,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"floating",
-"speed": 5.0
+"speed": 6.0
 }]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_v0iea"]
@@ -157,7 +165,7 @@ flap_sound = ExtResource("4_x3wgy")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=710382965]
 sprite_frames = SubResource("SpriteFrames_f60y1")
-animation = &"drift"
+animation = &"diving"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1003733344]
 visible = false

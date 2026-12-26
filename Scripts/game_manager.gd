@@ -32,11 +32,11 @@ func update_record():
 func load_data():
 	var fastest_normal : int
 	var fastest_day : int
-	if not FileAccess.file_exists("user://savegame.save"):
+	if not FileAccess.file_exists("user://savegame2.save"):
 		fastest_normal = - 1
 		fastest_day = -1
 	else:
-		var save_file = FileAccess.open("user://savegame.save", FileAccess.READ)
+		var save_file = FileAccess.open("user://savegame2.save", FileAccess.READ)
 		var json_string = save_file.get_line()
 		fastest_normal = JSON.parse_string(json_string)
 		json_string = save_file.get_line()
@@ -62,7 +62,7 @@ func load_data():
 	
 func save_data():
 	
-	var save_file = FileAccess.open("user://savegame.save", FileAccess.WRITE)
+	var save_file = FileAccess.open("user://savegame2.save", FileAccess.WRITE)
 	var json_string = JSON.stringify(fastest_time)
 	save_file.store_line(json_string)
 	json_string = JSON.stringify(fastest_daily)
